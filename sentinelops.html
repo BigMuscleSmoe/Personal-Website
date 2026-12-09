@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SentinelOps — Steven Zhang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ── Project overview ────────────────────────────── */
+    .proj-desc {
+      font-size: clamp(18px, 2.4vw, 22px);
+      line-height: 1.75;
+      color: #e0e0e0 !important;
+      max-width: 62ch;
+      margin-bottom: 36px;
+      position: relative;
+      z-index: 10;
+    }
+    .proj-desc strong { color: #fff !important; font-weight: 600; }
+
+    .proj-links {
+      display: flex; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+    .proj-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 11px;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 10px 20px; border-radius: 999px;
+      border: 1px solid rgba(0,212,255,0.25);
+      background: rgba(0,212,255,0.07);
+      color: var(--accent2);
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+      text-decoration: none;
+    }
+    .proj-link:hover {
+      background: rgba(0,212,255,0.15);
+      border-color: rgba(0,212,255,0.45);
+      color: #fff;
+    }
+
+    .proj-links + .demo-note { margin-top: -36px; }
+    .demo-note {
+      font-family: var(--mono); font-size: 11px;
+      letter-spacing: 0.04em;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 48px;
+    }
+
+    .proj-concepts {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      margin-bottom: 56px;
+    }
+    .proj-chip {
+      font-family: var(--mono); font-size: 10.5px;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 6px 16px; border-radius: 8px;
+      border: 1px solid rgba(124,92,255,0.3);
+      background: rgba(124,92,255,0.1);
+      color: rgba(160,140,255,0.95);
+    }
+
+    /* ── Section headers ─────────────────────────────── */
+    .section-label {
+      font-family: var(--mono); font-size: 10px;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700; letter-spacing: -0.03em;
+      margin-bottom: 24px;
+    }
+
+    /* ── Results ─────────────────────────────────────── */
+    .proj-stats { margin-bottom: 56px; }
+
+    /* ── Demo video ──────────────────────────────────── */
+    .demo-shot {
+      margin: 0 0 48px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .demo-shot video {
+      display: block;
+      width: 100%; height: auto;
+      aspect-ratio: 800 / 732;
+      background: #fff;
+    }
+    .demo-shot figcaption {
+      padding: 12px 16px;
+      font-family: var(--mono); font-size: 11px;
+      letter-spacing: 0.04em;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.55);
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Architecture diagram ────────────────────────── */
+    .arch {
+      display: flex; align-items: center; gap: 0;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 48px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      overflow-x: auto;
+    }
+    .arch-stage {
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      padding: 14px 18px;
+      border: 1px solid rgba(124,92,255,0.25);
+      border-radius: 10px;
+      background: rgba(124,92,255,0.06);
+      min-width: 150px;
+      flex: 1;
+      align-self: stretch;
+      justify-content: center;
+    }
+    .arch-stage-name {
+      font-family: var(--mono); font-size: 11px;
+      font-weight: 500; color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+    .arch-stage-desc {
+      font-size: 11px; color: rgba(255,255,255,0.5);
+      text-align: center;
+    }
+    .arch-arrow {
+      font-family: var(--mono); font-size: 18px;
+      color: rgba(255,255,255,0.2);
+      padding: 0 12px;
+      user-select: none;
+    }
+
+    /* ── Feature cards ───────────────────────────────── */
+    .feat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 48px;
+    }
+    .feat-card {
+      padding: 20px 24px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+    .feat-name {
+      font-family: var(--mono); font-size: 13px;
+      font-weight: 500;
+      color: var(--accent2);
+      margin-bottom: 6px;
+    }
+    .feat-desc {
+      font-size: 13px;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.6);
+    }
+    .feat-desc code { font-family: var(--mono); font-size: 12px; color: rgba(255,255,255,0.8); }
+
+    /* ── Contributions list ──────────────────────────── */
+    .contrib-list {
+      list-style: none;
+      margin-bottom: 48px;
+    }
+    .contrib-list li {
+      position: relative;
+      padding: 14px 0 14px 24px;
+      font-size: 15px;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.75);
+      border-bottom: 1px solid var(--border);
+    }
+    .contrib-list li::before {
+      content: '\2192';
+      position: absolute;
+      left: 0;
+      color: var(--accent2);
+      font-family: var(--mono);
+    }
+    .contrib-list li strong {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    @media (max-width: 760px) {
+      .feat-grid { grid-template-columns: 1fr; }
+      .arch { flex-direction: column; gap: 8px; }
+      .arch-stage { width: 100%; }
+      .arch-arrow { transform: rotate(90deg); padding: 4px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <a class="nav-logo" href="index.html" data-cursor="Home">SZ</a>
+    <div class="nav-links">
+      <a class="nav-link" href="work.html" data-cursor="Work">Work</a>
+      <a class="nav-link" href="experience.html" data-cursor="Experience">Experience</a>
+      <a class="nav-link" href="about.html" data-cursor="About">About</a>
+      <a class="nav-link" href="photos.html" data-cursor="Photos">Photos</a>
+      <a class="nav-link" href="contact.html" data-cursor="Contact">Contact</a>
+    </div>
+  </nav>
+
+  <main class="page-inner">
+
+    <!-- Hero -->
+    <section class="lamp-hero">
+      <div class="lamp-fx" aria-hidden="true">
+        <div class="lamp-cone lamp-cone-l"></div>
+        <div class="lamp-cone lamp-cone-r"></div>
+        <div class="lamp-glow"></div>
+        <div class="lamp-hotspot"></div>
+        <div class="lamp-bar"></div>
+      </div>
+      <h2 class="lamp-title">SentinelOps</h2>
+      <span class="lamp-sub">AI Incident Response Agent · AWS</span>
+    </section>
+
+    <!-- Overview -->
+    <section>
+      <div class="section-label">Overview</div>
+      <p class="proj-desc">
+        An <strong>incident response agent</strong> built on AWS. When a CloudWatch alarm fires on a small demo service, an agent on <strong>Bedrock AgentCore</strong> reads the service's metrics, logs, and deploy history, searches its runbooks, and answers with a <strong>root cause backed by typed evidence</strong>, each piece citing the exact tool result it came from. The agent can read but can't change anything. When the bug is in the service's own code, a separate flow with no model in it opens a <strong>draft fix PR</strong> that only a person can merge. Every investigation is bounded in code, and everything deploys with <strong>Terraform</strong> from GitHub Actions.
+      </p>
+
+      <div class="proj-links">
+        <a class="proj-link" href="https://github.com/BigMuscleSmoe/sentinelops" target="_blank" rel="noopener" data-cursor="GitHub">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          <span>View on GitHub</span>
+        </a>
+        <a class="proj-link" href="https://d3q5t2vp7iuc8.cloudfront.net/" target="_blank" rel="noopener" data-cursor="Demo">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>
+          <span>Live Demo</span>
+        </a>
+        <a class="proj-link" href="https://github.com/BigMuscleSmoe/sentinelops/pull/2" target="_blank" rel="noopener" data-cursor="PR">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v6"/><path d="M18 15V9a3 3 0 00-3-3h-4"/><path d="M13 3l-2 3 2 3"/></svg>
+          <span>Example Fix PR</span>
+        </a>
+      </div>
+      <p class="demo-note">Live demo: pick a fault and press the button. The alarm fires about 30 seconds later, and the diagnosis follows within about 2 minutes.</p>
+
+      <div class="proj-concepts">
+        <span class="proj-chip">Python 3.12</span>
+        <span class="proj-chip">Bedrock AgentCore</span>
+        <span class="proj-chip">Strands Agents</span>
+        <span class="proj-chip">Claude Haiku 5.5</span>
+        <span class="proj-chip">MCP</span>
+        <span class="proj-chip">AWS Lambda</span>
+        <span class="proj-chip">DynamoDB</span>
+        <span class="proj-chip">CloudWatch</span>
+        <span class="proj-chip">EventBridge</span>
+        <span class="proj-chip">S3 Vectors</span>
+        <span class="proj-chip">CloudFront</span>
+        <span class="proj-chip">Terraform</span>
+        <span class="proj-chip">GitHub Actions</span>
+        <span class="proj-chip">React 19</span>
+        <span class="proj-chip">Tailwind</span>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section>
+      <div class="section-label">Results</div>
+      <div class="stats-row proj-stats">
+        <div class="stat reveal">
+          <div class="stat-num">55/55</div>
+          <div class="stat-label">Runs diagnosed correctly</div>
+        </div>
+        <div class="stat reveal d1">
+          <div class="stat-num">~2 min</div>
+          <div class="stat-label">From alarm to fix PR</div>
+        </div>
+        <div class="stat reveal d2">
+          <div class="stat-num">~1¢</div>
+          <div class="stat-label">Model cost per run</div>
+        </div>
+        <div class="stat reveal d3">
+          <div class="stat-num">0</div>
+          <div class="stat-label">Stored credentials</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Demo -->
+    <section>
+      <div class="section-label">Demo</div>
+      <h3 class="section-title">A Bad Deploy, End to End</h3>
+      <figure class="demo-shot reveal">
+        <video id="demo-video" src="image/sentinelops/demo.mp4" poster="image/sentinelops/demo-poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="The SentinelOps demo page: a bad deploy is injected, the error-rate alarm fires, the agent's tool calls tick up, and it finishes with a diagnosis and a fix PR showing the two-line patch."></video>
+        <figcaption>Sped up 5×. A bad deploy is injected, the error-rate alarm fires, the agent investigates, and it finishes with a diagnosis and a fix PR carrying the two-line patch.</figcaption>
+      </figure>
+    </section>
+
+    <!-- Architecture -->
+    <section>
+      <div class="section-label">Architecture</div>
+      <h3 class="section-title">System Design</h3>
+      <div class="arch">
+        <div class="arch-stage">
+          <span class="arch-stage-name">CloudWatch</span>
+          <span class="arch-stage-desc">3 alarms on 10-second periods</span>
+        </div>
+        <span class="arch-arrow">&rarr;</span>
+        <div class="arch-stage">
+          <span class="arch-stage-name">Trigger</span>
+          <span class="arch-stage-desc">EventBridge + Lambda: triage, lock, hourly cap</span>
+        </div>
+        <span class="arch-arrow">&rarr;</span>
+        <div class="arch-stage">
+          <span class="arch-stage-name">Agent</span>
+          <span class="arch-stage-desc">AgentCore Runtime, Strands, Claude Haiku 5.5</span>
+        </div>
+        <span class="arch-arrow">&rarr;</span>
+        <div class="arch-stage">
+          <span class="arch-stage-name">Remediation</span>
+          <span class="arch-stage-desc">Durable Lambda, no model: draft PR on GitHub</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section>
+      <div class="section-label">Features</div>
+      <div class="feat-grid">
+        <div class="feat-card reveal">
+          <div class="feat-name">Evidence-Backed Diagnosis</div>
+          <div class="feat-desc">Answers with a typed <code>Hypothesis</code>: a root cause, a confidence, and evidence items that each cite the tool result they came from. It also says whether the fault is in this service, upstream, or undetermined.</div>
+        </div>
+        <div class="feat-card reveal d1">
+          <div class="feat-name">Five Read-Only Tools</div>
+          <div class="feat-desc"><code>get_metrics</code>, <code>get_recent_logs</code>, <code>get_deploy_history</code>, <code>search_runbooks</code>, and <code>read_repo_file</code>, served over MCP by AgentCore Gateway with IAM auth. Each is its own Lambda with its own read-only IAM role.</div>
+        </div>
+        <div class="feat-card reveal d2">
+          <div class="feat-name">Fix PRs Without a Model</div>
+          <div class="feat-desc">A Lambda durable function opens a draft PR only when one code gate allows it: the run wasn't halted, the fault is in this service, confidence is at least 0.7, and the patch applies cleanly and compiles. It's marked ready once the service's tests pass, and merges are blocked on every branch.</div>
+        </div>
+        <div class="feat-card reveal d3">
+          <div class="feat-name">Hard Limits in Code</div>
+          <div class="feat-desc">15 tool calls, 200K input tokens, $0.10, and 300 s per run, checked by a guard before every model and tool call. Hitting one ends the run with a confidence-0 answer that can never open a PR.</div>
+        </div>
+        <div class="feat-card reveal d4">
+          <div class="feat-name">Runbook Search</div>
+          <div class="feat-desc">Seven runbooks in a Bedrock Knowledge Base on S3 Vectors, three of them for faults the service never injects. A runbook citation is kept only if a search in the same run showed that runbook in full.</div>
+        </div>
+        <div class="feat-card reveal d5">
+          <div class="feat-name">Pre-Registered Evaluation</div>
+          <div class="feat-desc">The pass bar was committed before the test sweep. The agent diagnosed 55 of 55 runs correctly across 11 incidents, but the evidence checker's strict recall came in at 26% against a 70% bar. It's reported as a fail, with the cause found.</div>
+        </div>
+        <div class="feat-card reveal d6">
+          <div class="feat-name">Public Break Button</div>
+          <div class="feat-desc">A React 19 page on S3 and CloudFront where anyone can break the live service and watch the agent work. Limits in code: one break at a time, per-visitor and global daily caps, a WAF rate rule, and a kill switch.</div>
+        </div>
+        <div class="feat-card reveal d7">
+          <div class="feat-name">No Stored Credentials</div>
+          <div class="feat-desc">The agent signs in to the Anthropic API by workload identity federation, trading an STS-signed JWT for a token that lasts minutes. GitHub Actions deploys with OIDC, and the GitHub App's key stays in KMS.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What I Built -->
+    <section>
+      <div class="section-label">Highlights</div>
+      <h3 class="section-title">What I Built</h3>
+      <ul class="contrib-list">
+        <li>Built a <strong>Strands agent on Bedrock AgentCore Runtime</strong> running Claude Haiku 5.5 that diagnoses CloudWatch alarms from metrics, logs, deploy history, runbooks, and the service's own code</li>
+        <li>Designed a <strong>typed answer schema</strong> whose evidence a code checker recomputes from the cited tool result, flagging claims the data doesn't support</li>
+        <li>Wrote a <strong>guard that enforces cost and time limits in code</strong>, reserving each model call's worst-case cost before it's sent</li>
+        <li>Built the <strong>alarm pipeline</strong>: EventBridge into a trigger Lambda with triage in code, a DynamoDB lock, an hourly cap, and nested timeouts</li>
+        <li>Built a <strong>remediation flow on a Lambda durable function</strong> that opens draft fix PRs as a GitHub App, checks the file is unchanged byte for byte, and scans everything it posts</li>
+        <li>Built a <strong>demo service with a fault controller</strong> for bad deploys, connection pool exhaustion, and slow downstreams, plus a traffic burst that hides which fault is running</li>
+        <li>Shipped a <strong>public React 19 demo page</strong> on S3 and CloudFront with per-visitor limits, a WAF rule, and kill switches</li>
+        <li>Deployed everything with <strong>Terraform from GitHub Actions</strong> over OIDC, with a CI gate that fails if the agent's prompt or schema changes without a new eval sweep</li>
+      </ul>
+    </section>
+
+    <footer class="page-footer">
+      <span class="footer-copy">&copy; <span id="year"></span> Steven Zhang</span>
+      <a class="footer-copy" href="work.html" data-cursor="Work" style="text-decoration: none;">&larr; Work</a>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    // Demo video: play while on screen, pause when scrolled away.
+    // Reduced motion, or a browser that refuses to play, gets controls instead.
+    (function () {
+      var v = document.getElementById('demo-video');
+      if (!v) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        v.removeAttribute('autoplay');
+        v.pause();
+        v.controls = true;
+        return;
+      }
+      if (!('IntersectionObserver' in window)) return;
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            var p = v.play();
+            if (p && p.catch) p.catch(function () { v.controls = true; });
+          } else {
+            v.pause();
+          }
+        });
+      }, { threshold: 0.25 }).observe(v);
+    })();
+  </script>
+</body>
+</html>
